@@ -1,25 +1,34 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState, useEffect } from "react";
+import Sidebar from "./Components/Sidebar";
+import Dashboard from "./Components/Dashboard";
+import "./index.css";
 
-function App() {
+const App = () => {
+  const [darkMode, setDarkMode] = useState(false);
+  const [sidebarVisible, setSidebarVisible] = useState(true);
+
+  useEffect(() => {
+    document.body.classList.toggle("dark-mode", darkMode);
+  }, [darkMode]);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div
+      className={`app-wrapper ${!sidebarVisible ? "sidebar-hidden" : ""} ${
+        darkMode ? "dark-mode" : ""
+      }`}
+    >
+      {sidebarVisible && <Sidebar darkMode={darkMode} />}
+      
+      {/* Dashboard now inside wrapper with class that changes on sidebar toggle */}
+      <div className="dashboard-container">
+        <Dashboard
+          darkMode={darkMode}
+          toggleDarkMode={() => setDarkMode(!darkMode)}
+          toggleSidebar={() => setSidebarVisible(!sidebarVisible)}
+        />
+      </div>
     </div>
   );
-}
+};
 
 export default App;
